@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berrea | Colabora en el número 1</title>
+<meta name="description" content="Berrea es una revista de pensamiento crítico con estética medieval revival. Buscamos textos para el número 1: el jardín.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Grenze+Gotisch:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. COLORES Y TIPOGRAFÍA  (cambia aquí los de tu TFG)
+   ========================================================= */
+:root {
+  --rosa:        #F3CFD8;  /* fondo de la página */
+  --rosa-claro:  #FBE9ED;  /* avisos */
+  --papel:       #FFF6F2;  /* zonas de lectura */
+  --vino:        #5A1F35;  /* texto y títulos */
+  --frambuesa:   #B23E64;  /* botones */
+  --frambuesa-o: #8E2C4C;  /* botones al pasar el ratón */
+  --verde:       #4B6A4A;  /* jardín */
+  --oro:         #B98B2E;  /* detalles */
+
+  --f-titulo: "Grenze Gotisch", "Palatino Linotype", Georgia, serif;
+  --f-texto:  "EB Garamond", Georgia, "Times New Roman", serif;
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--f-texto);
+  font-size: 1.25rem;
+  line-height: 1.65;
+  color: var(--vino);
+  background-color: var(--rosa);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23E9AEBF'%3E%3Ccircle cx='30' cy='24' r='4'/%3E%3Ccircle cx='38' cy='30' r='4'/%3E%3Ccircle cx='35' cy='39' r='4'/%3E%3Ccircle cx='25' cy='39' r='4'/%3E%3Ccircle cx='22' cy='30' r='4'/%3E%3Ccircle cx='90' cy='84' r='4'/%3E%3Ccircle cx='98' cy='90' r='4'/%3E%3Ccircle cx='95' cy='99' r='4'/%3E%3Ccircle cx='85' cy='99' r='4'/%3E%3Ccircle cx='82' cy='90' r='4'/%3E%3C/g%3E%3Cg fill='%23B98B2E'%3E%3Ccircle cx='30' cy='32' r='2.5'/%3E%3Ccircle cx='90' cy='92' r='2.5'/%3E%3C/g%3E%3Cg fill='%23A9BFA0'%3E%3Ccircle cx='90' cy='26' r='2'/%3E%3Ccircle cx='30' cy='86' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+h1, h2, h3 {
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 .6em;
+}
+h2 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h3 { font-size: 1.5rem; font-weight: 500; }
+
+p { margin: 0 0 1em; max-width: 62ch; }
+a { color: var(--frambuesa-o); }
+
+:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+}
+
+.saltar {
+  position: absolute; left: -999px; top: 0;
+  background: var(--papel); color: var(--vino); padding: .6rem 1rem;
+}
+.saltar:focus { left: 0; z-index: 10; }
+
+/* =========================================================
+   3. PORTADA (arco de ventana gótica)
+   ========================================================= */
+.portada {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1rem 0;
+}
+
+.arco {
+  width: min(100%, 34rem);
+  background: var(--papel);
+  border: 4px double var(--oro);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  padding: 6.5rem 2rem 3rem;
+  text-align: center;
+  animation: aparecer .9s ease-out both;
+}
+
+.arco .sentido {
+  font-style: italic;
+  color: var(--verde);
+  margin: 0 auto .4rem;
+}
+
+.arco h1 {
+  font-size: clamp(4.5rem, 20vw, 8rem);
+  letter-spacing: .02em;
+  margin-bottom: .1em;
+  color: var(--vino);
+}
+
+.arco .lema {
+  margin: 0 auto 1.8rem;
+  font-size: 1.3rem;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* =========================================================
+   4. BOTONES
+   ========================================================= */
+.boton {
+  display: inline-block;
+  background: var(--frambuesa);
+  color: #fff;
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 1.35rem;
+  text-decoration: none;
+  padding: .7rem 1.8rem;
+  border-radius: 999px;
+  border: 2px solid var(--frambuesa);
+  transition: background .2s, color .2s;
+  cursor: pointer;
+}
+.boton:hover { background: var(--frambuesa-o); border-color: var(--frambuesa-o); }
+.boton:disabled { opacity: .45; cursor: not-allowed; }
+
+.boton.suave {
+  background: transparent;
+  color: var(--vino);
+  border-color: var(--vino);
+}
+.boton.suave:hover { background: var(--vino); color: var(--papel); }
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  justify-content: center;
+}
+
+/* =========================================================
+   5. SECCIONES
+   ========================================================= */
+main { display: block; }
+
+.panel {
+  background: var(--papel);
+  border-left: 4px double var(--oro);
+  border-right: 4px double var(--oro);
+  padding: 0 1rem;
+}
+
+.contenido {
+  width: min(100%, 38rem);
+  margin: 0 auto;
+  padding: 2.5rem 0;
+}
+
+.marco { width: min(100%, 34rem + 8px); margin: 0 auto; }
+.marco-ancho { width: min(100%, 40rem); margin: 0 auto; }
+
+/* separador de flor */
+.flor {
+  text-align: center;
+  color: var(--oro);
+  font-size: 1.6rem;
+  letter-spacing: .6em;
+  margin: 0;
+  padding-left: .6em;
+}
+
+/* listas con flor */
+.lista-flores {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1em;
+}
+.lista-flores li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: .7rem;
+}
+.lista-flores li::before {
+  content: "❀";
+  position: absolute;
+  left: 0;
+  color: var(--frambuesa);
+}
+
+/* pasos (sí es una secuencia, por eso van numerados) */
+.pasos {
+  list-style: none;
+  counter-reset: paso;
+  padding: 0;
+  margin: 0 0 1em;
+}
+.pasos li {
+  counter-increment: paso;
+  position: relative;
+  padding-left: 3.2rem;
+  margin-bottom: 1.1rem;
+}
+.pasos li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 0; top: -.15rem;
+  width: 2.3rem; height: 2.3rem;
+  display: grid; place-items: center;
+  font-family: var(--f-titulo);
+  font-size: 1.4rem;
+  color: var(--papel);
+  background: var(--verde);
+  border-radius: 50%;
+}
+
+/* avisos */
+.aviso {
+  background: var(--rosa-claro);
+  border: 2px solid var(--oro);
+  border-radius: 1.2rem 1.2rem 1.2rem 0;
+  padding: 1.2rem 1.4rem;
+}
+.aviso p:last-child { margin-bottom: 0; }
+
+/* vídeo */
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border: 3px solid var(--vino);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--vino);
+  margin-bottom: 1.2rem;
+}
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* =========================================================
+   6. FORMULARIO
+   ========================================================= */
+.form fieldset {
+  border: 0;
+  border-top: 1px solid rgba(185, 139, 46, .6);
+  margin: 0 0 1.6rem;
+  padding: 1.2rem 0 0;
+}
+.form legend {
+  font-family: var(--f-titulo);
+  font-size: 1.7rem;
+  font-weight: 700;
+  padding: 0 .6rem 0 0;
+  color: var(--verde);
+}
+
+.campo { margin-bottom: 1.3rem; }
+
+.campo > label,
+.campo > .etiqueta {
+  display: block;
+  font-weight: 500;
+  margin-bottom: .2rem;
+}
+
+.ayuda {
+  display: block;
+  font-size: 1rem;
+  font-style: italic;
+  margin-bottom: .4rem;
+  opacity: .9;
+}
+
+.obligatorio { color: var(--frambuesa-o); font-weight: 500; font-size: 1rem; }
+
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="url"],
+.form textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--vino);
+  background: #fff;
+  border: 2px solid var(--vino);
+  border-radius: .7rem;
+  padding: .65rem .8rem;
+}
+.form textarea { min-height: 8rem; resize: vertical; }
+
+.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: .7rem;
+  margin-bottom: .5rem;
+  cursor: pointer;
+}
+.opcion input {
+  flex: none;
+  width: 1.3rem; height: 1.3rem;
+  margin-top: .35rem;
+  accent-color: var(--frambuesa);
+}
+
+.legal {
+  background: var(--rosa-claro);
+  border: 2px solid var(--oro);
+  border-radius: 1rem;
+  padding: 1rem 1.2rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  margin-bottom: 1.2rem;
+}
+.legal p { margin-bottom: .7em; max-width: none; }
+.legal p:last-child { margin-bottom: 0; }
+
+.mensaje {
+  border-radius: 1rem;
+  padding: 1rem 1.2rem;
+  margin: 0 0 1.2rem;
+  border: 2px solid var(--vino);
+  background: var(--rosa-claro);
+}
+.mensaje[hidden] { display: none; }
+.mensaje.exito { border-color: var(--verde); }
+.mensaje.error { border-color: var(--frambuesa-o); }
+
+.trampa { position: absolute; left: -9999px; }
+
+/* pie */
+footer {
+  background: var(--vino);
+  color: var(--rosa-claro);
+  text-align: center;
+  padding: 2.5rem 1rem;
+  font-size: 1.05rem;
+}
+footer p { margin: 0 auto .4rem; }
+footer a { color: var(--rosa); }
+
+/* =========================================================
+   7. MÓVIL Y ACCESIBILIDAD
+   ========================================================= */
+@media (max-width: 480px) {
+  body { font-size: 1.15rem; }
+  .arco { padding: 5rem 1.2rem 2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .arco { animation: none; }
+}
+</style>
+</head>
+
+<body>
+<a class="saltar" href="#colabora">Ir al formulario</a>
+
+<!-- ============ PORTADA ============ -->
+<header class="portada">
+  <div class="arco">
+    <p class="sentido">Número 1: el jardín</p>
+    <h1>Berrea</h1>
+    <p class="lema">Una revista para pensar con flores, castillos y cabeza.</p>
+    <div class="botones">
+      <a class="boton" href="#video">Ver el vídeo</a>
+      <a class="boton suave" href="#colabora">Quiero colaborar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ QUÉ ES ============ -->
+  <section class="panel" aria-labelledby="que-es">
+    <div class="marco"><div class="contenido">
+      <h2 id="que-es">Qué es Berrea</h2>
+      <p>Berrea es una revista que usa la estética medieval revival, lo rosa, las flores y las princesas como puerta de entrada al pensamiento crítico. Habla de movimientos sociales y políticos: de cómo se organizan las personas para cambiar las cosas y de por qué eso nos afecta a todas.</p>
+      <p>Lo rosa no es sinónimo de tonto, ni lo bonito de superficial. Los castillos, las flores y las princesas también pueden hablar de política, de cuidados, de derechos y de comunidad.</p>
+      <p>Cada número tiene un tema base, y a su alrededor giran los artículos, las entrevistas y los regalos que acompañan a la revista.</p>
+
+      <h3>Movimientos sociales que caben en Berrea</h3>
+      <p>Algunos ejemplos, no es una lista cerrada:</p>
+      <ul class="lista-flores">
+        <li>Feminismos.</li>
+        <li>Movimiento LGBTIQ+.</li>
+        <li>Ecologismo y defensa del territorio.</li>
+        <li>Antirracismo y migraciones.</li>
+        <li>Derechos laborales y vivienda.</li>
+        <li>Memoria histórica y cultura popular.</li>
+      </ul>
+      <p>Si tu texto habla de gente que se organiza para cambiar algo, me interesa.</p>
+    </div></div>
+  </section>
+
+  <p class="flor" aria-hidden="true">❦</p>
+
+  <!-- ============ EL JARDÍN ============ -->
+  <section class="panel" aria-labelledby="jardin">
+    <div class="marco"><div class="contenido">
+      <h2 id="jardin">El tema del número 1: el jardín</h2>
+      <p>En Berrea cada número se organiza alrededor de un lugar de un reino imaginario. El del número 1 es el jardín.</p>
+      <p>En la Edad Media, el jardín era un espacio cerrado y protegido, un refugio dentro del castillo o del convento. También era huerto, botica y lugar de encuentro. Hoy sigue siendo un sitio donde se cuida, se cultiva, se descansa y también se resiste.</p>
+      <p>Quiero mirar el jardín como lugar real y como metáfora: quién tiene acceso a la tierra, quién cuida, qué saberes se han transmitido entre mujeres, qué significa cultivar en comunidad.</p>
+
+      <h3>Ideas para escribir</h3>
+      <ul class="lista-flores">
+        <li>Huertos comunitarios y urbanos, y quién tiene acceso a la tierra y al espacio verde.</li>
+        <li>Ecologismo, cambio climático y defensa del territorio.</li>
+        <li>Los saberes de las curanderas, las herboristas y las brujas, y cómo se transmitieron.</li>
+        <li>El jardín como refugio: espacios seguros para mujeres y personas LGBTIQ+.</li>
+        <li>Cuidar como trabajo: jardinería, cuidados y trabajo no remunerado.</li>
+        <li>El simbolismo de las flores (la rosa, el lirio…) en el arte, la literatura y los movimientos sociales.</li>
+        <li>Alimentación, agricultura y soberanía alimentaria.</li>
+        <li>Parques, barrios y desigualdad en las ciudades.</li>
+      </ul>
+      <p>No hace falta que tu idea encaje en una de estas. Si conecta con el jardín y con algún movimiento social, escríbeme.</p>
+    </div></div>
+  </section>
+
+  <p class="flor" aria-hidden="true">❦</p>
+
+  <!-- ============ QUÉ TEXTOS BUSCO ============ -->
+  <section class="panel" aria-labelledby="que-busco">
+    <div class="marco"><div class="contenido">
+      <h2 id="que-busco">Qué textos busco</h2>
+      <ul class="lista-flores">
+        <li>Artículos y ensayos cortos.</li>
+        <li>Entrevistas.</li>
+        <li>Textos de activismo y movimientos sociales.</li>
+        <li>Tus propios escritos de TikTok, Substack u otros sitios, si encajan con el tema.</li>
+      </ul>
+      <p>Si no estás segura de que tu idea encaje, rellena el formulario igualmente.</p>
+    </div></div>
+  </section>
+
+  <p class="flor" aria-hidden="true">❦</p>
+
+  <!-- ============ VÍDEO ============ -->
+  <section class="panel" id="video" aria-labelledby="titulo-video">
+    <div class="marco"><div class="contenido">
+      <h2 id="titulo-video">El vídeo con toda la información</h2>
+      <p>En el vídeo te explico el proyecto, el tema del número 1 y qué necesito de ti.</p>
+
+      <!--
+        OPCIÓN A: vídeo incrustado (YouTube).
+        Cambia TU_ID_DE_VIDEO por el código que sale al final de la URL del vídeo.
+      -->
+      <!--
+      <div class="video">
+        <iframe src="https://www.youtube.com/embed/TU_ID_DE_VIDEO" title="Vídeo explicativo de Berrea" allowfullscreen></iframe>
+      </div>
+      -->
+
+      <!-- OPCIÓN B: solo un enlace (TikTok, Instagram, YouTube...). Cambia el href. -->
+      <a class="boton" href="https://TU-ENLACE-AL-VIDEO" target="_blank" rel="noopener">Ver el vídeo</a>
+    </div></div>
+  </section>
+
+  <p class="flor" aria-hidden="true">❦</p>
+
+  <!-- ============ CÓMO COLABORAR ============ -->
+  <section class="panel" aria-labelledby="como">
+    <div class="marco"><div class="contenido">
+      <h2 id="como">Cómo colaborar</h2>
+      <ol class="pasos">
+        <li>Mira el vídeo para entender el proyecto.</li>
+        <li>Rellena el formulario con tus datos y tu idea.</li>
+        <li>Te escribo para hablar del texto y de los plazos.</li>
+      </ol>
+
+      <div class="aviso">
+        <h3>Importante</h3>
+        <p>Berrea es mi trabajo de fin de grado, así que la revista no se vende y <strong>las colaboraciones no están remuneradas</strong>. Ojalá en el futuro se convierta en algo más.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <p class="flor" aria-hidden="true">❦</p>
+
+  <!-- ============ FORMULARIO ============ -->
+  <section class="panel" id="colabora" aria-labelledby="titulo-form">
+    <div class="marco-ancho"><div class="contenido" style="width:100%">
+      <h2 id="titulo-form">Quiero colaborar</h2>
+      <p>Son pocas preguntas y se tarda unos 3 minutos. Lo marcado como <span class="obligatorio">(obligatorio)</span> hay que rellenarlo.</p>
+
+      <div id="msg-exito" class="mensaje exito" role="status" tabindex="-1" hidden>
+        <strong>¡Gracias!</strong> He recibido tu formulario. Me pondré en contacto contigo pronto para hablar de tu colaboración.
+      </div>
+      <div id="msg-error" class="mensaje error" role="alert" hidden>
+        No se ha podido enviar el formulario. Inténtalo de nuevo en unos minutos o escríbeme a <a href="mailto:trdmro@gmail.com">trdmro@gmail.com</a>.
+      </div>
+
+      <!--
+        El formulario se envía al correo trdmro@gmail.com con el servicio gratuito FormSubmit.
+        IMPORTANTE: la primera vez que alguien lo envíe, FormSubmit te manda un correo para
+        que confirmes (activar). Hazlo tú misma enviando una prueba antes de publicar.
+      -->
+      <form id="formulario" class="form" method="POST" action="https://formsubmit.co/trdmro@gmail.com">
+
+        <!-- Ajustes de FormSubmit -->
+        <input type="hidden" name="_subject" value="Nueva colaboración para Berrea">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <fieldset>
+          <legend>Sobre ti</legend>
+
+          <div class="campo">
+            <label for="nombre">Nombre <span class="obligatorio">(obligatorio)</span></label>
+            <input type="text" id="nombre" name="Nombre" autocomplete="given-name" required>
+          </div>
+
+          <div class="campo">
+            <label for="apellidos">Apellidos <span class="obligatorio">(obligatorio)</span></label>
+            <input type="text" id="apellidos" name="Apellidos" autocomplete="family-name" required>
+          </div>
+
+          <div class="campo" role="radiogroup" aria-labelledby="et-edad">
+            <span class="etiqueta" id="et-edad">¿Eres mayor de 18 años? <span class="obligatorio">(obligatorio)</span></span>
+            <label class="opcion"><input type="radio" name="Mayor de 18" value="Sí" required> Sí</label>
+            <label class="opcion"><input type="radio" name="Mayor de 18" value="No"> No</label>
+            <div id="msg-edad" class="mensaje" role="alert" hidden>
+              Gracias por tu interés. Por ahora Berrea solo puede aceptar colaboraciones de personas mayores de 18 años.
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="pais">¿De qué país eres? <span class="obligatorio">(obligatorio)</span></label>
+            <input type="text" id="pais" name="País" autocomplete="country-name" required>
+          </div>
+
+          <div class="campo">
+            <label for="zona">¿De qué ciudad o comunidad autónoma?</label>
+            <span class="ayuda">Es opcional.</span>
+            <input type="text" id="zona" name="Ciudad o comunidad" autocomplete="address-level2">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Contacto y redes</legend>
+
+          <div class="campo">
+            <label for="email">Correo electrónico <span class="obligatorio">(obligatorio)</span></label>
+            <input type="email" id="email" name="Correo" autocomplete="email" required>
+          </div>
+
+          <div class="campo">
+            <label for="redes">Redes sociales</label>
+            <span class="ayuda">Pon el @ o el enlace de las que quieras compartir (Instagram, TikTok, Substack…). Es opcional.</span>
+            <textarea id="redes" name="Redes sociales" style="min-height:5rem"></textarea>
+          </div>
+
+          <div class="campo" role="radiogroup" aria-labelledby="et-contacto">
+            <span class="etiqueta" id="et-contacto">¿Cuál es la mejor forma de contactarte? <span class="obligatorio">(obligatorio)</span></span>
+            <label class="opcion"><input type="radio" name="Contacto preferido" value="Correo" required> Correo electrónico</label>
+            <label class="opcion"><input type="radio" name="Contacto preferido" value="Instagram"> Instagram</label>
+            <label class="opcion"><input type="radio" name="Contacto preferido" value="TikTok"> TikTok</label>
+            <label class="opcion"><input type="radio" name="Contacto preferido" value="Otra"> Otra (la pongo en el campo de redes)</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tu escritura</legend>
+
+          <div class="campo" role="group" aria-labelledby="et-escribe">
+            <span class="etiqueta" id="et-escribe">¿Qué escribes? <span class="obligatorio">(obligatorio, marca al menos una)</span></span>
+            <label class="opcion"><input type="checkbox" name="Qué escribe" value="Artículos"> Artículos</label>
+            <label class="opcion"><input type="checkbox" name="Qué escribe" value="Ensayos"> Ensayos</label>
+            <label class="opcion"><input type="checkbox" name="Qué escribe" value="Entrevistas"> Entrevistas</label>
+            <label class="opcion"><input type="checkbox" name="Qué escribe" value="Activismo"> Textos de activismo</label>
+            <label class="opcion"><input type="checkbox" name="Qué escribe" value="Otro"> Otro</label>
+          </div>
+
+          <div class="campo">
+            <label for="enlace">¿Dónde publicas tus textos?</label>
+            <span class="ayuda">Pega el enlace a tu perfil de TikTok, Substack, blog, etc. Si todavía no publicas en ningún sitio, déjalo en blanco.</span>
+            <input type="url" id="enlace" name="Dónde publica (enlace)" placeholder="https://">
+          </div>
+
+          <div class="campo">
+            <label for="idea">¿Qué te gustaría escribir para el número 1?</label>
+            <span class="ayuda">Aunque sea una idea suelta, después lo hablamos. Es opcional.</span>
+            <textarea id="idea" name="Idea para el número 1"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Consentimiento</legend>
+
+          <div class="legal">
+            <p><strong>Información sobre protección de datos</strong></p>
+            <p><strong>Responsable del tratamiento:</strong> Rosaura Tirado, estudiante autora del proyecto Berrea. Contacto: trdmro@gmail.com.</p>
+            <p><strong>Finalidad:</strong> gestionar las colaboraciones con la revista Berrea (trabajo de fin de grado), contactar contigo y valorar tu propuesta de texto.</p>
+            <p><strong>Base legal:</strong> tu consentimiento (art. 6.1.a del Reglamento (UE) 2016/679, RGPD).</p>
+            <p><strong>Conservación:</strong> tus datos se conservarán hasta que termine el proyecto o hasta que retires tu consentimiento, lo que ocurra antes.</p>
+            <p><strong>Destinatarios:</strong> no se cederán tus datos a terceros, salvo obligación legal. Las respuestas del formulario se envían a mi correo mediante el servicio FormSubmit, que actúa como proveedor técnico.</p>
+            <p><strong>Tus derechos:</strong> puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación del tratamiento y la portabilidad de tus datos escribiendo a trdmro@gmail.com. Si crees que tus derechos no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+          </div>
+
+          <div class="campo">
+            <label class="opcion"><input type="checkbox" name="Confirma mayor de 18" value="Sí" required> <span>Confirmo que soy mayor de 18 años. <span class="obligatorio">(obligatorio)</span></span></label>
+            <label class="opcion"><input type="checkbox" name="Consentimiento de datos" value="Sí" required> <span>He leído la información sobre protección de datos y doy mi consentimiento para que se usen mis datos para gestionar mi colaboración. <span class="obligatorio">(obligatorio)</span></span></label>
+            <label class="opcion"><input type="checkbox" name="Consentimiento créditos" value="Sí"> <span>Si mi texto se publica, autorizo que aparezcan mi nombre (o seudónimo) y el enlace a mis redes en los créditos de la revista. (opcional)</span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="enviar" class="boton">Enviar</button>
+      </form>
+    </div></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Berrea, proyecto de fin de grado de Rosaura Tirado.</p>
+  <p>¿Dudas? Escríbeme a <a href="mailto:trdmro@gmail.com">trdmro@gmail.com</a></p>
+</footer>
+
+<script>
+(function () {
+  var form    = document.getElementById('formulario');
+  var enviar  = document.getElementById('enviar');
+  var exito   = document.getElementById('msg-exito');
+  var error   = document.getElementById('msg-error');
+  var msgEdad = document.getElementById('msg-edad');
+
+  // Si responde "No" a la edad, avisamos y bloqueamos el envío
+  form.querySelectorAll('input[name="Mayor de 18"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var menor = form.querySelector('input[name="Mayor de 18"]:checked').value === 'No';
+      msgEdad.hidden = !menor;
+      enviar.disabled = menor;
+    });
+  });
+
+  // "¿Qué escribes?": al menos una casilla marcada
+  var escribe = form.querySelectorAll('input[name="Qué escribe"]');
+  function validarEscribe() {
+    var alguna = Array.prototype.some.call(escribe, function (c) { return c.checked; });
+    escribe[0].setCustomValidity(alguna ? '' : 'Marca al menos una opción.');
+  }
+  escribe.forEach(function (c) { c.addEventListener('change', validarEscribe); });
+  validarEscribe();
+
+  // Envío sin salir de la página
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    error.hidden = true;
+    enviar.disabled = true;
+    enviar.textContent = 'Enviando…';
+
+    // Juntamos las casillas con el mismo nombre en un solo campo
+    var datos = {};
+    new FormData(form).forEach(function (valor, clave) {
+      datos[clave] = datos[clave] ? datos[clave] + ', ' + valor : valor;
+    });
+
+    fetch('https://formsubmit.co/ajax/trdmro@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(datos)
+    })
+    .then(function (r) { if (!r.ok) throw new Error('fallo'); return r.json(); })
+    .then(function () {
+      form.hidden = true;
+      exito.hidden = false;
+      exito.focus();
+      exito.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    })
+    .catch(function () {
+      error.hidden = false;
+      enviar.disabled = false;
+      enviar.textContent = 'Enviar';
+      error.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+})();
+</script>
+</body>
+</html>
